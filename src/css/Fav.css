@@ -1,0 +1,34 @@
+/* Favourites.css */
+.fav-page {
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fav-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #f5f5f5;
+}
+
+.fav-grid {
+  width: 100%;
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.no-favs {
+  margin-top: 50px;
+  font-size: 1.1rem;
+  color: #aaa;
+}
+.fav-item {
+  background-color: #222;
+  border-radius: 8px;
+  padding: 10px;
+  transition: transform 0.2s ease;
+}
