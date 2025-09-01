@@ -3,13 +3,14 @@ import Fav from './pages/Fav.jsx';
 import Home from './pages/Home.jsx';
 import Navbar from "./componets/Navbar.jsx";
 import "./css/App.css"
-
+import { MovieProvider } from './componets/MovieContext.jsx';
 
 
 function App() {
 
   return (
-    <div>
+    
+    <MovieProvider>
       <Navbar />
     <main>
       <Routes>
@@ -17,7 +18,7 @@ function App() {
         <Route path="/fav" element={ <Fav />} />
       </Routes>
     </main>
-    </div>
+    </MovieProvider>
       
     );
 }

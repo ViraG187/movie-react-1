@@ -2,7 +2,7 @@ import MovieCard from "../componets/MovieCard";
 import {useState, useEffect} from "react";
 import "../css/Home.css"
 import "../css/Searchbar.css"
-import { getPopularMovies, getSearchMovies } from "../services/api.js";
+import { getPopularMovies, SearchMovies } from "../services/api.js";
 
 
 
@@ -22,49 +22,57 @@ function Home() {
             }
             catch(err){
                 console.log(err)
-                setError("Loading not successful..!")
+                setError("Check Internet connection Loading not successful..!")
             }
             setLoading(false)
         }
         loadPopularMovies();
 
-    },[] // since i have to render this 1st time only so i will not give any dependency by which useeffect will re-render it again on change associated with dependency
-)
-    // const movies = [
-    //     {id: 1, title: "Inception", year: 2010},
-    //     {id: 2, title: "Terminator", year: 2012},
-    //     {id: 3, title: "stone", year: 2011},
-    //     {id: 4, title: "Matrix", year: 1998},
-    // ] //movies array with movie objects
+    },[]
+) 
+    // since i have to render this 1st time only so i will not give any dependency by which useeffect will re-render it again on change associated with dependency
     // This is a placeholder for the movies array, replace with actual data fetching logic
 
-    const handleSearch = (e) => {
+    const handleSearch = async (e) => {
         e.preventDefault(); //stop page reload
-        alert(searchTerm);
+        if(!searchTerm.trim()) { 
+            const popMovies = await getPopularMovies();
+            setMovies(popMovies);
+            return;
+        }
+        try{
+            const searchResult = await SearchMovies(searchTerm);
+            setMovies(searchResult);
+
+        }
+        catch(error){
+            console.log(error)
+            setError("Error hit..")
+        }
     }
     return (
         <div className="home">
             
             <form onSubmit={handleSearch} className="search-bar">
+                <div className="search-input"> 
                 <input 
                 type="text" 
                 placeholder="Search for a movie..."
-                className="search-input"
+                className="search-input-1"
                 value={searchTerm}
                 onChange={ (e) => setSearchTerm(e.target.value) }
-                 />
+                />
                 <button type="submit" className="search-btn">Search</button>
+                </div>
                 
             </form>
-            
+            <div className="error">{error}</div>
             <div className="home-grid">
-                {movies.map(movie_parameter => (
-                    movie_parameter.title.toLowerCase().startsWith(searchTerm) &&
-                    <MovieCard movie={movie_parameter} key={movie_parameter.id}/>
+                {movies.map((movie) => (         
+                    <MovieCard movie={movie} key={movie.id} />
             ))}
             </div>
-            
-
+        
         </div>
     )
 }

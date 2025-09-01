@@ -7,9 +7,9 @@
 }
 
 .search-input {
-  width: 60%;
+  width: 70%;
   max-width: 500px;
-  padding: 12px 18px;
+  padding: 6px 8px;
   border-radius: 30px;
   border: 1px solid #333;
   background: #1a1a1c;
@@ -17,8 +17,21 @@
   font-size: 1rem;
   transition: all 0.3s ease;
 }
+.search-input-1 {
+  width: 80%;
+  max-width: 500px;
+  padding: 12px 18px ;
+  border-radius: 30px;
+  border: 0px #333;
+  background: #1a1a1c;
+  /* color: hsl(0, 0%, 96%); */
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
 
 .search-btn {
+  margin-right: 2px;
+  margin-left: 2px;
   padding: 12px 20px;
   border-radius: 30px;
   background: #e50914;
